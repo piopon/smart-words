@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 20 * * 1"
+  pull_request:
+    types:
+      - closed
+    branches:
+      - main
 jobs:
   verify-frontend-html:
     timeout-minutes: 15

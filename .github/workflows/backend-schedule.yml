@@ -19,16 +19,21 @@ on:
         default: true
   schedule:
     - cron: "0 20 * * 1"
+  pull_request:
+    types:
+      - closed
+    branches:
+      - main
 jobs:
   verify-backend-quiz:
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.run_quiz == 'true' }}
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.merged == true) && (github.event_name != 'workflow_dispatch' || github.event.inputs.run_quiz == 'true') }}
     uses: ./.github/workflows/backend-quiz.yml
     secrets: inherit
   verify-backend-word:
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.run_word == 'true' }}
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.merged == true) && (github.event_name != 'workflow_dispatch' || github.event.inputs.run_word == 'true') }}
     uses: ./.github/workflows/backend-word.yml
     secrets: inherit
   verify-backend-leaderboard:
-    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.run_leaderboard == 'true' }}
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.merged == true) && (github.event_name != 'workflow_dispatch' || github.event.inputs.run_leaderboard == 'true') }}
     uses: ./.github/workflows/backend-leaderboard.yml
     secrets: inherit

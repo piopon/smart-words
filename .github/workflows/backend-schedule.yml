@@ -17,13 +17,6 @@ on:
         required: true
         type: boolean
         default: true
-  schedule:
-    - cron: "0 20 * * 1"
-  pull_request:
-    types:
-      - closed
-    branches:
-      - main
 jobs:
   verify-backend-quiz:
     if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.merged == true) && (github.event_name != 'workflow_dispatch' || github.event.inputs.run_quiz == 'true') }}

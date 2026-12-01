@@ -1,5 +1,11 @@
 name: backend quiz status
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 20 * * 1"
+  push:
+    branches:
+      - main
   workflow_call:
 
 jobs:
